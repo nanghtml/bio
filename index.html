@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="km" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hun_samnang.dev | Digital Profile</title>
+
+    <!-- Meta Tags សម្រាប់បង្ហាញរូបភាព និងព័ត៌មានពេលផ្ញើ Link (Social Share Preview) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ហ៊ុន សំណាង - Hun Samnang | Link in Bio">
+    <meta property="og:description" content="សូមស្វាគមន៍មកកាន់ទំព័រផ្លូវការរបស់ខ្ញុំ! ទំនាក់ទំនង និងទូទាត់ប្រាក់បានរហ័សតាមរយៈតំណភ្ជាប់ធនាគារ និងបណ្តាញសង្គមផ្សេងៗនៅទីនេះ">
+    <meta property="og:image" content="https://raw.githubusercontent.com/nanghtml/profile/refs/heads/main/profile.PNG">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- សម្រាប់ Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="ហ៊ុន សំណាង - Hun Samnang | Link in Bio">
+    <meta property="twitter:description" content="សូមស្វាគមន៍មកកាន់ទំព័រផ្លូវការរបស់ខ្ញុំ! ទំនាក់ទំនង និងទូទាត់ប្រាក់បានរហ័សនៅទីនេះ។">
+    <meta property="twitter:image" content="https://raw.githubusercontent.com/nanghtml/profile/refs/heads/main/profile.PNG">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: JetBrains Mono, Fira Code & Kantumruy Pro -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Kantumruy+Pro:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+                        khmer: ['"Kantumruy Pro"', 'sans-serif'],
+                        sans: ['"JetBrains Mono"', '"Kantumruy Pro"', 'sans-serif']
+                    },
+                    animation: {
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'JetBrains Mono', 'Kantumruy Pro', monospace;
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ផ្ទៃខាងក្រោយ Code Matrix Grid */
+        .code-grid-bg {
+            background-size: 24px 24px;
+        }
+        .dark .code-grid-bg {
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.45) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.45) 1px, transparent 1px);
+        }
+        .light .code-grid-bg {
+            background-image: linear-gradient(to right, rgba(203, 213, 225, 0.5) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(203, 213, 225, 0.5) 1px, transparent 1px);
+        }
+
+        /* កាតបែប IDE Code Editor Window */
+        .ide-card {
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .dark .ide-card {
+            background: rgba(13, 17, 23, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(48, 54, 61, 0.9);
+            box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7);
+        }
+        .light .ide-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(203, 213, 225, 0.95);
+            box-shadow: 0 10px 25px -10px rgba(15, 23, 42, 0.08);
+        }
+
+        .code-btn {
+            transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.2s ease;
+        }
+        .code-btn:hover {
+            transform: translateY(-2px);
+        }
+        .code-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* ចលនាបង្ហាញម្តងមួយបន្ទាត់ */
+        .fade-line {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: lineIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes lineIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(16, 185, 129, 0.3); border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#090c10] dark:text-slate-200 min-h-screen flex flex-col justify-between relative code-grid-bg selection:bg-emerald-500 selection:text-slate-950">
+
+    <!-- ពន្លឺ Glow ខាងលើ -->
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-lg h-64 bg-gradient-to-b from-emerald-500/15 via-cyan-500/10 to-transparent pointer-events-none blur-2xl z-0"></div>
+
+    <!-- របារ IDE Top Bar -->
+    <header class="w-full max-w-[440px] mx-auto px-4 pt-4 pb-2 flex items-center justify-between z-20">
+        <!-- ឈ្មោះ File និងស្ថានភាព -->
+        <div class="ide-card px-3 py-1.5 rounded-xl flex items-center gap-2 text-xs font-mono">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-slate-500 dark:text-slate-400">~/</span><span class="font-bold text-emerald-600 dark:text-emerald-400">samnang.json</span>
+        </div>
+
+        <!-- ប៊ូតុងបញ្ជា (Theme, Share) -->
+        <div class="flex items-center gap-2">
+            <button onclick="playClick(); toggleTheme()" class="ide-card code-btn w-9 h-9 rounded-xl flex items-center justify-center text-slate-600 dark:text-slate-300 hover:border-amber-400/60" title="Toggle Theme">
+                <i class="fa-solid fa-sun text-xs hidden dark:block text-amber-400"></i>
+                <i class="fa-solid fa-moon text-xs block dark:hidden text-indigo-600"></i>
+            </button>
+            <button onclick="playClick(); sharePage()" class="code-btn bg-emerald-600 hover:bg-emerald-500 text-white dark:text-slate-950 px-3.5 h-9 rounded-xl flex items-center gap-1.5 text-xs font-bold shadow-md shadow-emerald-500/20">
+                <i class="fa-solid fa-share-nodes text-[11px]"></i>
+                <span class="font-mono">share()</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- តួខ្លួនចម្បង (Main Container) -->
+    <main class="w-full max-w-[440px] mx-auto px-4 pt-2 pb-10 flex-grow z-10 space-y-5">
+
+        <!-- ១. ផ្ទាំង Code Window ព័ត៌មានផ្ទាល់ខ្លួន -->
+        <section class="ide-card rounded-2xl overflow-hidden fade-line" style="animation-delay: 0.05s;">
+            <!-- ក្បាល Window បែប macOS / VS Code -->
+            <div class="px-4 py-2.5 bg-slate-100/90 dark:bg-[#161b22] border-b border-slate-200 dark:border-[#30363d] flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                    <span class="w-3 h-3 rounded-full bg-rose-500/90"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-400/90"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500/90"></span>
+                </div>
+                <span id="dynamic-greeting" class="text-[11px] font-khmer font-semibold text-slate-500 dark:text-slate-400">
+                    // សួស្តី!
+                </span>
+                <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">
+                    UTF-8
+                </span>
+            </div>
+
+            <!-- ផ្នែកបង្ហាញ Profile & Code Syntax -->
+            <div class="p-5">
+                <div class="flex items-center gap-4">
+                    <!-- រូបថត Profile -->
+                    <div class="relative flex-shrink-0">
+                        <div class="w-20 h-20 rounded-2xl p-0.5 bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-500 shadow-lg">
+                            <img src="https://raw.githubusercontent.com/nanghtml/profile/refs/heads/main/profile.PNG"
+                                 alt="ហ៊ុន សំណាង"
+                                 class="w-full h-full object-cover rounded-[14px] bg-slate-900"
+                                 onerror="this.src='https://placehold.co/200x200/10b981/090c10?text=HS'">
+                        </div>
+                        <span class="absolute -bottom-1 -right-1 bg-emerald-500 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.5 rounded-md border-2 border-white dark:border-[#0d1117]">
+                            ONLINE
+                        </span>
+                    </div>
+
+                    <!-- ព័ត៌មានជា Code Block -->
+                    <div class="min-w-0 flex-1">
+                        <div class="text-[11px] text-slate-400 dark:text-slate-500 font-mono">
+                            <span class="text-purple-600 dark:text-purple-400">const</span> <span class="text-sky-600 dark:text-sky-400">user</span> = {
+                        </div>
+                        <h1 class="text-xl font-bold text-slate-900 dark:text-white font-khmer pl-3 truncate">
+                            "ហ៊ុន សំណាង"<span class="text-slate-400">,</span>
+                        </h1>
+                        <p class="text-xs font-mono text-emerald-600 dark:text-emerald-400 pl-3 truncate">
+                            handle: "@hunsamnang"<span class="inline-block w-1.5 h-3.5 bg-emerald-500 ml-1 align-middle animate-blink"></span>
+                        </p>
+                        <div class="text-[11px] text-slate-400 dark:text-slate-500 font-mono">};</div>
+                    </div>
+                </div>
+
+                <!-- Comment Bio -->
+                <div class="mt-4 p-3 rounded-xl bg-slate-100/80 dark:bg-[#161b22]/90 border border-slate-200/80 dark:border-[#30363d] text-xs font-khmer text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <span class="font-mono text-emerald-600 dark:text-emerald-400 mr-1">/*</span>
+                    សូមស្វាគមន៍មកកាន់ទំព័រផ្លូវការរបស់ខ្ញុំ! ទំនាក់ទំនង និងទូទាត់ប្រាក់បានយ៉ាងរហ័សតាមរយៈតំណភ្ជាប់ខាងក្រោម។
+                    <span class="font-mono text-emerald-600 dark:text-emerald-400 ml-1">*/</span>
+                </div>
+
+                <!-- របារច្រោះ Command Tabs -->
+                <div class="mt-4 bg-slate-100 dark:bg-[#161b22] p-1 rounded-xl border border-slate-200 dark:border-[#30363d]">
+                    <button onclick="playClick(); filterSection('all')" id="filter-all" class="w-full py-1.5 px-2 rounded-lg text-[11px] font-mono font-bold bg-emerald-600 text-white dark:bg-emerald-500 dark:text-slate-950 transition-all shadow-sm">
+                        --all
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ២. ផ្នែកគណនីធនាគារ និងការទូទាត់ (Payment Modules) -->
+        <section id="section-bank" class="space-y-3 fade-line" style="animation-delay: 0.12s;">
+            <div class="flex items-center justify-between px-1">
+                <h2 class="text-xs font-mono font-bold text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                    <span class="text-emerald-500">$</span>
+                    <span class="font-khmer">គណនីធនាគារ_&_ការទូទាត់</span>
+                </h2>
+                <span class="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md">
+                    3_methods
+                </span>
+            </div>
+
+            <div class="space-y-2.5">
+                <!-- 1. ABA PAYWAY USD -->
+                <div class="ide-card code-btn rounded-2xl p-3 flex items-center justify-between gap-3 border-l-4 border-l-sky-500 hover:border-sky-500/70">
+                    <a href="https://link.payway.com.kh/ABAPAY0T4381761" target="_blank" onclick="playClick()" class="flex items-center gap-3 flex-1 min-w-0 group">
+                        <div class="relative flex-shrink-0">
+                            <img src="https://raw.githubusercontent.com/nanghtml/profile/refs/heads/main/abapayway.JPG" alt="PayWay USD" class="w-11 h-11 rounded-xl object-cover border border-slate-200 dark:border-[#30363d]" onerror="this.src='https://placehold.co/100x100/0284c7/ffffff?text=USD'">
+                            <span class="absolute -bottom-1 -right-1 bg-sky-500 text-white text-[9px] font-mono font-extrabold px-1 rounded">
+                                $
+                            </span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm group-hover:text-sky-500 transition-colors truncate">ABA PayWay</h3>
+                                <span class="text-[10px] font-mono font-bold bg-sky-500/15 text-sky-600 dark:text-sky-400 px-1.5 py-0.5 rounded">USD</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-khmer truncate mt-0.5">
+                                <span class="font-mono text-sky-500">&gt;</span> ទូទាត់ជាប្រាក់ដុល្លារ (USD)
+                            </p>
+                        </div>
+                    </a>
+                    <button onclick="playClick(); openQRModal('ABA PAYWAY (USD)', 'https://raw.githubusercontent.com/nanghtml/profile/refs/heads/main/abapayway.jpg')" class="px-3 h-10 rounded-xl bg-slate-100 dark:bg-[#161b22] hover:bg-sky-500 text-sky-600 dark:text-sky-400 hover:text-white border border-slate-200 dark:border-[#30363d] flex items-center gap-1.5 flex-shrink-0 transition-colors font-mono text-xs font-bold" title="បង្ហាញ QR Code">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>QR</span>
+                    </button>
+                </div>
+
+                <!-- 2. ABA PAYWAY KHR -->
+                <div class="ide-card code-btn rounded-2xl p-3 flex items-center justify-between gap-3 border-l-4 border-l-rose-500 hover:border-rose-500/70">
+                    <a href="https://link.payway.com.kh/ABAPAYsg438177R" target="_blank" onclick="playClick()" class="flex items-center gap-3 flex-1 min-w-0 group">
+                        <div class="relative flex-shrink-0">
+                            <img src="https://raw.githubusercontent.com/nanghtml/profile/refs/heads/main/abapayway.JPG" alt="PayWay KHR" class="w-11 h-11 rounded-xl object-cover border border-slate-200 dark:border-[#30363d]" onerror="this.src='https://placehold.co/100x100/e11d48/ffffff?text=KHR'">
+                            <span class="absolute -bottom-1 -right-1 bg-rose-500 text-white text-[9px] font-khmer font-extrabold px-1 rounded">
+                                ៛
+                            </span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm group-hover:text-rose-500 transition-colors truncate">ABA PayWay</h3>
+                                <span class="text-[10px] font-mono font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 px-1.5 py-0.5 rounded">KHR</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-khmer truncate mt-0.5">
+                                <span class="font-mono text-rose-500">&gt;</span> ទូទាត់ជាប្រាក់រៀល (KHR)
+                            </p>
+                        </div>
+                    </a>
+                    <button onclick="playClick(); openQRModal('ABA PAYWAY (KHR)', 'https://raw.githubusercontent.com/nanghtml/profile/refs/heads/main/abapayway.jpg')" class="px-3 h-10 rounded-xl bg-slate-100 dark:bg-[#161b22] hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white border border-slate-200 dark:border-[#30363d] flex items-center gap-1.5 flex-shrink-0 transition-colors font-mono text-xs font-bold" title="បង្ហាញ QR Code">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>QR</span>
+                    </button>
+                </div>
+
+                <!-- 3. ACLEDA Bank -->
+                <div class="ide-card code-btn rounded-2xl p-3 flex items-center justify-between gap-3 border-l-4 border-l-amber-500 hover:border-amber-500/70">
+                    <a href="https://acledabank.com.kh/acleda?payment_data=qWY5B2SAUfIhLblxzOtfu5ckLzMHjaSki6Ru0bsOyNK+ylPBgZ0sHH6BeGUscKoEran8y74FGrnSdiKqbAxfzV71sxWKK0pKj/RYS1lETFxOWDqI9716X1pOCBA52oVyEd8UxhCkQ48WWvflXRCN+XBwvTzilp6kBGBQH+YAY5YaxmIjsutC3QyFoh/fqhVPpPttNwRfkCzoT67hHsfPTCotZQaWwefy7GWx7us8pbT+1d6N6cVQe64/CCeDme8KdSp8E3wjKj3iK9W6lzv+bA==&key=khqr" target="_blank" onclick="playClick()" class="flex items-center gap-3 flex-1 min-w-0 group">
+                        <div class="relative flex-shrink-0">
+                            <img src="https://cccbic.org/businesses/430-logo.jpg" alt="ACLEDA Bank" class="w-11 h-11 rounded-xl object-cover border border-slate-200 dark:border-[#30363d]" onerror="this.src='https://placehold.co/100x100/1e3a8a/fbbf24?text=ACLEDA'">
+                            <span class="absolute -bottom-1 -right-1 bg-amber-500 text-slate-950 text-[8px] font-mono font-extrabold px-1 rounded">
+                                KHQR
+                            </span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-bold text-slate-900 dark:text-white text-sm group-hover:text-amber-500 transition-colors truncate">ACLEDA Bank</h3>
+                                <span class="text-[10px] font-mono font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 px-1.5 py-0.5 rounded">USD/KHR</span>
+                            </div>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-khmer truncate mt-0.5">
+                                <span class="font-mono text-amber-500">&gt;</span> បើកកម្មវិធី ACLEDA App
+                            </p>
+                        </div>
+                    </a>
+                    <button onclick="playClick(); openQRModal('ACLEDA KHQR Code', 'https://raw.githubusercontent.com/hunsamnang423/profile/refs/heads/main/ac.jpg')" class="px-3 h-10 rounded-xl bg-slate-100 dark:bg-[#161b22] hover:bg-amber-500 text-amber-600 dark:text-amber-400 hover:text-white border border-slate-200 dark:border-[#30363d] flex items-center gap-1.5 flex-shrink-0 transition-colors font-mono text-xs font-bold" title="បង្ហាញ QR Code">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>QR</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ៣. ផ្នែកបណ្ដាញសង្គម (Compact Social Dock នៅខាងក្រោម) -->
+        <section id="section-social" class="pt-2 fade-line" style="animation-delay: 0.2s;">
+            <div class="flex items-center justify-center gap-2 mb-2.5">
+                <span class="h-px w-8 bg-slate-200 dark:bg-[#30363d]"></span>
+                <h2 class="text-[11px] font-mono text-slate-500 dark:text-slate-400 flex items-center gap-1">
+                    <span class="text-sky-500">$</span>
+                    <span class="font-khmer">បណ្ដាញសង្គម_ទំនាក់ទំនង</span>
+                </h2>
+                <span class="h-px w-8 bg-slate-200 dark:bg-[#30363d]"></span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2">
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/samnanghunreal/" target="_blank" onclick="playClick()" class="ide-card code-btn py-2.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1 group hover:border-[#1877F2]/60" title="Facebook">
+                    <i class="fa-brands fa-facebook-f text-sm text-[#1877F2] group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[10px] font-mono font-semibold text-slate-700 dark:text-slate-300 truncate max-w-full">Facebook</span>
+                </a>
+
+                <!-- Telegram -->
+                <a href="https://t.me/hunsamnang" target="_blank" onclick="playClick()" class="ide-card code-btn py-2.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1 group hover:border-[#229ED9]/60" title="Telegram">
+                    <i class="fa-brands fa-telegram text-sm text-[#229ED9] group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[10px] font-mono font-semibold text-slate-700 dark:text-slate-300 truncate max-w-full">Telegram</span>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/qr/H35HQISESRRLB1" target="_blank" onclick="playClick()" class="ide-card code-btn py-2.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1 group hover:border-[#25D366]/60" title="WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-sm text-[#25D366] group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[10px] font-mono font-semibold text-slate-700 dark:text-slate-300 truncate max-w-full">WhatsApp</span>
+                </a>
+
+                <!-- WeChat -->
+                <a href="https://u.wechat.com/kBVl6zaWxOSCqiHsDatJx7A?s=2" target="_blank" onclick="playClick()" class="ide-card code-btn py-2.5 px-1 rounded-xl flex flex-col items-center justify-center gap-1 group hover:border-[#07C160]/60" title="WeChat">
+                    <i class="fa-brands fa-weixin text-sm text-[#07C160] group-hover:scale-110 transition-transform"></i>
+                    <span class="text-[10px] font-mono font-semibold text-slate-700 dark:text-slate-300 truncate max-w-full">WeChat</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ជើងទំព័រ (Footer) -->
+    <footer class="w-full max-w-[440px] mx-auto px-4 pb-8 pt-2 text-center z-10">
+        <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+            /* © 2026 <span class="font-khmer font-semibold text-emerald-600 dark:text-emerald-400">ហ៊ុន សំណាង</span> — All rights reserved */
+        </p>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- ផ្ទាំងបង្ហាញ QR Code (Code Window Modal)     -->
+    <!-- ========================================== -->
+    <div id="qrModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex items-end sm:items-center justify-center p-4 z-50 opacity-0 pointer-events-none transition-all duration-300">
+        <div id="modalCard" class="bg-white dark:bg-[#0d1117] border border-slate-200 dark:border-[#30363d] rounded-3xl overflow-hidden w-full max-w-[360px] text-center shadow-2xl transform translate-y-8 sm:translate-y-0 sm:scale-95 transition-all duration-300">
+            
+            <!-- ក្បាល Window Modal -->
+            <div class="px-4 py-3 bg-slate-100 dark:bg-[#161b22] border-b border-slate-200 dark:border-[#30363d] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <h3 id="modalTitle" class="text-xs font-mono font-bold text-slate-900 dark:text-white">QR_CODE.png</h3>
+                </div>
+                <button onclick="playClick(); closeQRModal()" class="w-7 h-7 rounded-lg bg-slate-200/80 dark:bg-[#21262d] hover:bg-rose-500 hover:text-white text-slate-500 dark:text-slate-400 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-xs"></i>
+                </button>
+            </div>
+
+            <div class="p-5">
+                <!-- ស៊ុមរូបភាព QR Code -->
+                <div class="bg-slate-50 dark:bg-[#161b22] p-4 rounded-2xl border border-slate-200/80 dark:border-[#30363d] mb-4">
+                    <div class="bg-white p-2.5 rounded-xl shadow-sm inline-block">
+                        <img id="modalQRImg" src="" alt="QR Code" class="w-56 h-56 object-contain rounded-lg mx-auto">
+                    </div>
+                    <p class="mt-2.5 text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                        owner: "HUN SAMNANG"
+                    </p>
+                </div>
+
+                <!-- ប៊ូតុងសកម្មភាព QR -->
+                <div class="grid grid-cols-2 gap-2.5 mb-3">
+                    <button onclick="playClick(); shareQRLink()" class="code-btn py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white dark:text-slate-950 text-xs font-bold font-khmer flex items-center justify-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <span>ចែករំលែក QR</span>
+                    </button>
+                    <button onclick="playClick(); downloadQRImage()" class="code-btn py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-[#161b22] border border-slate-200 dark:border-[#30363d] text-slate-800 dark:text-slate-200 text-xs font-semibold font-khmer flex items-center justify-center gap-1.5 hover:border-emerald-500/50">
+                        <i class="fa-solid fa-download text-emerald-500"></i>
+                        <span>រក្សាទុក QR</span>
+                    </button>
+                </div>
+
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-khmer leading-relaxed">
+                    ស្កែន QR ខាងលើជាមួយកម្មវិធីធនាគាររបស់អ្នក ដើម្បីធ្វើការទូទាត់ប្រាក់។
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ប្រអប់ជូនដំណឹង Terminal Toast -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 bg-slate-900 dark:bg-[#161b22] border border-emerald-500/50 text-white px-4 py-2 rounded-xl shadow-2xl flex items-center gap-2 text-xs font-khmer opacity-0 -translate-y-4 pointer-events-none transition-all duration-300 z-50">
+        <span class="font-mono text-emerald-400 font-bold">&gt;_</span>
+        <span id="toastMessage">បានចម្លងជោគជ័យ!</span>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let currentQRUrl = "";
+        let currentQRTitle = "";
+
+        // បង្កើតសំឡេងចុចប៊ូតុងបែប Mechanical Switch ស្រាលៗ
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = AudioContextClass ? new AudioContextClass() : null;
+
+        function playClick() {
+            if (!audioCtx) return;
+            try {
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(620, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(180, audioCtx.currentTime + 0.05);
+
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.linearRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+
+                osc.start(audioCtx.currentTime);
+                osc.stop(audioCtx.currentTime + 0.05);
+            } catch (e) {}
+        }
+
+        // ប្តូរ Light / Dark Mode
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                html.classList.add('light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.remove('light');
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // កំណត់សារស្វាគមន៍តាមពេលវេលា
+        function updateGreeting() {
+            const hour = new Date().getHours();
+            const el = document.getElementById('dynamic-greeting');
+            if (hour >= 5 && hour < 12) {
+                el.innerText = "// អរុណសួស្តី ☀️";
+            } else if (hour >= 12 && hour < 17) {
+                el.innerText = "// ទិវាសួស្តី 🌤️";
+            } else if (hour >= 17 && hour < 22) {
+                el.innerText = "// សាយ័ណ្ហសួស្តី 🌙";
+            } else {
+                el.innerText = "// រាត្រីសួស្តី ✨";
+            }
+        }
+
+        // ច្រោះបង្ហាញផ្នែក (--all)
+        function filterSection(type) {
+            const bankSec = document.getElementById('section-bank');
+            const socialSec = document.getElementById('section-social');
+            if (bankSec) bankSec.classList.remove('hidden');
+            if (socialSec) socialSec.classList.remove('hidden');
+        }
+
+        // បើកផ្ទាំង QR Code Modal
+        function openQRModal(title, imageUrl) {
+            const modal = document.getElementById('qrModal');
+            const card = document.getElementById('modalCard');
+            const titleEl = document.getElementById('modalTitle');
+            const imgEl = document.getElementById('modalQRImg');
+
+            currentQRUrl = imageUrl;
+            currentQRTitle = title;
+            titleEl.innerText = title;
+            imgEl.src = imageUrl;
+
+            imgEl.onerror = function() {
+                this.src = "https://placehold.co/400x400/ffffff/0f172a?text=QR+Code+Unavailable";
+            };
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            card.classList.remove('translate-y-8', 'sm:scale-95');
+            card.classList.add('translate-y-0', 'sm:scale-100');
+        }
+
+        // បិទផ្ទាំង QR Code Modal
+        function closeQRModal() {
+            const modal = document.getElementById('qrModal');
+            const card = document.getElementById('modalCard');
+
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            card.classList.remove('translate-y-0', 'sm:scale-100');
+            card.classList.add('translate-y-8', 'sm:scale-95');
+        }
+
+        document.getElementById('qrModal').addEventListener('click', function(e) {
+            if (e.target === this) closeQRModal();
+        });
+
+        // ទាញយករូបភាព QR
+        function downloadQRImage() {
+            if (!currentQRUrl) return;
+            const link = document.createElement('a');
+            link.href = currentQRUrl;
+            link.target = '_blank';
+            link.download = currentQRTitle.replace(/\s+/g, '_') + '.jpg';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast("កំពុងបើករូបភាពដើម្បីរក្សាទុក...");
+        }
+
+        // បម្លែង URL រូបភាពទៅជា File ដើម្បី Share ភ្ជាប់រូបភាព
+        async function fetchImageAsFile(imageUrl, fileName) {
+            try {
+                const response = await fetch(imageUrl, { mode: 'cors' });
+                if (!response.ok) throw new Error('Network response was not ok');
+                const blob = await response.blob();
+                return new File([blob], fileName, { type: blob.type || 'image/jpeg' });
+            } catch (error) {
+                return null;
+            }
+        }
+
+        // ចែករំលែកតំណភ្ជាប់ និងរូបភាព QR
+        async function shareQRLink() {
+            if (!currentQRUrl) return;
+            showToast("កំពុងរៀបចំរូបភាព QR...");
+
+            const fileName = `${currentQRTitle.replace(/\s+/g, '_')}.jpg`;
+            const imageFile = await fetchImageAsFile(currentQRUrl, fileName);
+
+            const shareData = {
+                title: currentQRTitle,
+                text: `ស្កែន QR នេះ ដើម្បីទូទាត់ប្រាក់ជូន ហ៊ុន សំណាង (${currentQRTitle}) ៖\n${window.location.href}`,
+            };
+
+            if (imageFile && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+                try {
+                    await navigator.share({
+                        ...shareData,
+                        files: [imageFile]
+                    });
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: currentQRTitle,
+                        text: `ស្កែន QR នេះ ដើម្បីទូទាត់ប្រាក់ជូន ហ៊ុន សំណាង៖`,
+                        url: currentQRUrl
+                    });
+                } catch (err) {}
+            } else {
+                copyTextDirectly(currentQRUrl, `តំណភ្ជាប់ ${currentQRTitle}`);
+            }
+        }
+
+        // ចែករំលែកទំព័រព្រមជាមួយរូបភាព Profile
+        async function sharePage() {
+            const pageUrl = window.location.href;
+            const profileImgUrl = "https://raw.githubusercontent.com/nanghtml/profile/refs/heads/main/profile.PNG";
+            showToast("កំពុងរៀបចំរូបភាព និងតំណភ្ជាប់...");
+
+            const imageFile = await fetchImageAsFile(profileImgUrl, "Hun_Samnang_Profile.png");
+
+            const shareData = {
+                title: 'ហ៊ុន សំណាង - Hun Samnang | Digital Profile',
+                text: `សូមចូលទៅកាន់តំណភ្ជាប់នេះ ដើម្បីទទួលបានព័ត៌មានទំនាក់ទំនង និងទូទាត់ប្រាក់របស់ ហ៊ុន សំណាង៖\n${pageUrl}`,
+            };
+
+            if (imageFile && navigator.canShare && navigator.canShare({ files: [imageFile] })) {
+                try {
+                    await navigator.share({
+                        ...shareData,
+                        files: [imageFile]
+                    });
+                    return;
+                } catch (err) {
+                    if (err.name === 'AbortError') return;
+                }
+            }
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: 'ហ៊ុន សំណាង - Hun Samnang | Link in Bio',
+                        text: 'សូមចូលទៅកាន់តំណភ្ជាប់នេះ ដើម្បីទទួលបានព័ត៌មានទំនាក់ទំនង និងទូទាត់ប្រាក់របស់ ហ៊ុន សំណាង៖',
+                        url: pageUrl
+                    });
+                } catch (err) {}
+            } else {
+                copyTextDirectly(pageUrl, "តំណភ្ជាប់ទំព័រនេះ");
+            }
+        }
+
+        // ចម្លងអត្ថបទទៅ Clipboard
+        function copyTextDirectly(text, label) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            tempInput.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showToast(`បានចម្លង ${label} ជោគជ័យ!`);
+        }
+
+        // បង្ហាញសារជូនដំណឹង Toast
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.innerText = message;
+
+            toast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+            }, 2400);
+        }
+
+        // ចាប់ផ្តើមដំណើរការពេលបើកទំព័រ
+        window.addEventListener('DOMContentLoaded', () => {
+            updateGreeting();
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.remove('light');
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.documentElement.classList.add('light');
+            }
+        });
+    </script>
+</body>
+</html>
